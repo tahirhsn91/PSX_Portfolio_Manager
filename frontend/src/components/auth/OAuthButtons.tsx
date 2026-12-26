@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { startOAuth, useOAuthProviders } from '@/hooks';
 
 /**
@@ -51,6 +52,11 @@ const MARKS: Record<string, React.ReactNode> = {
 export function OAuthButtons({ mode = 'signin' }: { mode?: 'signin' | 'signup' }) {
   const { data: providers } = useOAuthProviders();
   const [busy, setBusy] = useState<string | null>(null);
+
+  // Google and Facebook refuse OAuth inside an embedded WebView
+  // (disallowed_useragent). Inside the mobile shell the email form is the
+  // way in until the system-browser deep link lands (design v2, stage 1).
+  if (Capacitor.isNativePlatform()) return null;
 
   // Nothing configured → nothing rendered, and no divider either.
   if (!providers || providers.length === 0) return null;
