@@ -14,6 +14,11 @@ import '@fontsource/fira-code/latin-400.css';
 import '@fontsource/fira-code/latin-500.css';
 
 import './index.css';
+import { installNativeShell } from './mobile/nativeShell';
+
+// No-op in a browser; adds back-button, status bar and external-link
+// handling inside the Capacitor shell.
+installNativeShell();
 
 const rootElement = document.getElementById('root');
 
